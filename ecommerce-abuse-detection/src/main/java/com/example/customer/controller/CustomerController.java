@@ -3,7 +3,6 @@ package com.example.customer.controller;
 import com.example.customer.dto.request.LoginRequest;
 import com.example.customer.dto.request.PasswordChangeRequest;
 import com.example.customer.dto.request.SignupRequest;
-import com.example.customer.dto.request.UsernameChangeRequest;
 import com.example.customer.dto.response.AuthResponse;
 import com.example.customer.service.CustomerService;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +21,7 @@ public class CustomerController {
             @RequestBody SignupRequest request
     ) {
         customerService.signup(request);
-        return ResponseEntity.ok("회원가입 성공");
+        return ResponseEntity.ok("Registration successful");
     }
 
     @PostMapping("/login")
