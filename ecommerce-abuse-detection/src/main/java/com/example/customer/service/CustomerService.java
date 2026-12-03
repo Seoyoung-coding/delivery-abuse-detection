@@ -75,55 +75,51 @@ public class CustomerService {
         customerRiskProfileRepository.save(profile);
     }
 
+
+    // =========================
+    // Login
+    // =========================
+    public AuthResponse login(LoginRequest request) {
+
+        // Email match
+        Customer customer = customerRepository
+                .findByEmail(request.getEmail())
+                .orElseThrow(() ->
+                        new LoginFailedException(
+                                "Invalid email"
+                        )
+                );
+
+        // Password match
+        boolean passwordMatch =
+                passwordEncoder.matches(
+                        request.getPassword(),
+                        customer.getPassword()
+                );
+
+        if (!passwordMatch) {
+            throw new LoginFailedException(
+                    "Invalid password"
+            );
+        }
+
+
+        // 4. 로그인 성공 → JWT 생성
+        String token =
+                jwtTokenProvider.createToken(
+                        customer.getEmail()
+                );
+
+
+        // 5. 응답 반환
+        return new AuthResponse(
+                "Login Success",
+                token
+        );
+    }
 //
 //    // =========================
-//    // Login
-//    // =========================
-//    public AuthResponse login(LoginRequest request) {
-//
-//        // 1. 탈퇴하지 않은 회원 중 이메일 검색
-//        Customer customer = customerRepository
-//                .findByEmailAndDeletedFalse(request.getEmail())
-//                .orElseThrow(() ->
-//                        new LoginFailedException(
-//                                "이메일 또는 비밀번호가 올바르지 않습니다."
-//                        )
-//                );
-//
-//
-//        // 2. 비밀번호 비교
-//        boolean passwordMatch =
-//                passwordEncoder.matches(
-//                        request.getPassword(),
-//                        customer.getPassword()
-//                );
-//
-//
-//        // 3. 비밀번호가 틀리면 로그인 실패
-//        if (!passwordMatch) {
-//
-//            throw new LoginFailedException(
-//                    "이메일 또는 비밀번호가 올바르지 않습니다."
-//            );
-//        }
-//
-//
-//        // 4. 로그인 성공 → JWT 생성
-//        String token =
-//                jwtTokenProvider.createToken(
-//                        customer.getEmail()
-//                );
-//
-//
-//        // 5. 응답 반환
-//        return new AuthResponse(
-//                "Login Success",
-//                token
-//        );
-//    }
-//
-//    // =========================
-//    // 현재 로그인한 사용자 이메일 조회
+//    // Change password
 //    // =========================
 //    public String getMyEmail(
 //            String authorizationHeader
