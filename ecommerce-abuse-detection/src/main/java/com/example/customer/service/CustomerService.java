@@ -9,6 +9,7 @@ import com.example.customer.dto.request.SignupRequest;
 import com.example.customer.dto.response.AuthResponse;
 import com.example.customer.repository.CustomerRepository;
 
+import com.example.global.enums.Role;
 import com.example.global.exception.CustomerNotFoundException;
 import com.example.global.exception.DuplicateEmailException;
 import com.example.global.exception.InvalidPasswordException;
@@ -105,10 +106,10 @@ public class CustomerService {
 
 
         // 4. 로그인 성공 → JWT 생성
-        String token =
-                jwtTokenProvider.createToken(
-                        customer.getEmail()
-                );
+        String token = jwtTokenProvider.createToken(
+                customer.getUserId(),
+                customer.getRole()
+        );
 
 
         // 5. 응답 반환
