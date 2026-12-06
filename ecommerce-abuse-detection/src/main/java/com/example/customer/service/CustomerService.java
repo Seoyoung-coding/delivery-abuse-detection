@@ -33,21 +33,17 @@ public class CustomerService {
     private final CustomerRiskProfileRepository customerRiskProfileRepository;
 
 
-    // =========================
+    // ================================================================
     // signup
-    // =========================
-    public void signup(SignupRequest request) {
-        String email =
-                request.getEmail();
+    // ================================================================
 
-        String password =
-                request.getPassword();
+    public void signup(SignupRequest request) {
+        String email = request.getEmail();
+        String password = request.getPassword();
 
         // 1. Check if email exists
         if (customerRepository.existsByEmail(email)){
-            throw new DuplicateEmailException(
-                    "This email address is already registered"
-            );
+            throw new DuplicateEmailException("This email address is already registered");
         }
 
         // 2. Encode password
@@ -77,18 +73,17 @@ public class CustomerService {
     }
 
 
-    // =========================
+    // ================================================================
     // Login
-    // =========================
+    // ================================================================
+
     public AuthResponse login(LoginRequest request) {
 
         // Email match
         Customer customer = customerRepository
                 .findByEmail(request.getEmail())
                 .orElseThrow(() ->
-                        new LoginFailedException(
-                                "Invalid email"
-                        )
+                        new LoginFailedException("Invalid email")
                 );
 
         // Password match
@@ -99,18 +94,15 @@ public class CustomerService {
                 );
 
         if (!passwordMatch) {
-            throw new LoginFailedException(
-                    "Invalid password"
-            );
+            throw new LoginFailedException("Invalid password");
         }
 
 
         // 4. 로그인 성공 → JWT 생성
         String token = jwtTokenProvider.createToken(
-                customer.getUserId(),
+                customer.getId(),
                 customer.getRole()
         );
-
 
         // 5. 응답 반환
         return new AuthResponse(
@@ -118,29 +110,22 @@ public class CustomerService {
                 token
         );
     }
+}
+
+
+
 //
-//    // =========================
+//    // ============================================================
 //    // Change password
-//    // =========================
-//    public String getMyEmail(
-//            String authorizationHeader
-//    ) {
-//
-//        Customer customer =
-//                getCurrentCustomer(authorizationHeader);
-//
-//        return customer.getEmail();
-//    }
-//
-//
+//    // ============================================================
 //    public void changePassword(
 //            String authorizationHeader,
 //            PasswordChangeRequest request
 //    ) {
 //
-//        // =========================
+//        // =======================================
 //        // 1. 현재 로그인 Customer 확인
-//        // =========================
+//        // =======================================
 //
 //        Customer customer =
 //                getCurrentCustomer(authorizationHeader);
@@ -237,56 +222,3 @@ public class CustomerService {
 //        customerRepository.save(customer);
 //    }
 //
-//
-//    // =========================
-//    // 공통 로직
-//    // 현재 로그인한 Customer 찾기
-//    // =========================
-//    public Customer getCurrentCustomer(
-//            String authorizationHeader
-//    ) {
-//
-//        // 1. Authorization Header 형식 문제
-//        if (
-//                authorizationHeader == null ||
-//                        !authorizationHeader.startsWith("Bearer ")
-//        ) {
-//
-//            throw new InvalidTokenException(
-//                    "잘못된 토큰 형식입니다."
-//            );
-//        }
-//
-//
-//        // 2. Bearer 제거
-//        String token =
-//                authorizationHeader.substring(7);
-//
-//
-//        // 3. JWT에서 email 추출
-//        String email;
-//
-//        try {
-//
-//            email =
-//                    jwtTokenProvider.getEmailFromToken(token);
-//
-//        } catch (Exception e) {
-//
-//            // 만료 / 위조 / 잘못된 JWT
-//            throw new InvalidTokenException(
-//                    "유효하지 않거나 만료된 토큰입니다."
-//            );
-//        }
-//
-//
-//        // 4. Customer가 존재하지 않는 경우
-//        return customerRepository
-//                .findByEmailAndDeletedFalse(email)
-//                .orElseThrow(() ->
-//                        new CustomerNotFoundException(
-//                                "존재하지 않는 사용자입니다."
-//                        )
-//                );
-//    }
-}

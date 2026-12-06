@@ -5,7 +5,6 @@ import com.example.customer.repository.CustomerRepository;
 import com.example.global.jwt.JwtTokenProvider;
 import com.example.product.domain.Product;
 import com.example.product.dto.request.ProductCreateRequest;
-import com.example.product.dto.response.ProductResponse;
 import com.example.product.repository.ProductRepository;
 import com.example.seller.domain.Seller;
 import com.example.seller.repository.SellerRepository;

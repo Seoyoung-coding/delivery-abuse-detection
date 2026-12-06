@@ -1,67 +1,75 @@
 package com.example.product.domain;
 
-import com.example.store.domain.Store;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
 
 @Entity
 @Getter
 @NoArgsConstructor
 public class Product {
 
-    // 1. 상품 고유 ID
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long itemId;
 
+    @Column(nullable = false, length = 500)
+    private String title;
 
-    // 2. 이 상품이 어느 Store의 상품인지 연결
-    // 여러 Product가 하나의 Store에 속할 수 있음
-    @ManyToOne
-    @JoinColumn(name = "store_id", nullable = false)
-    private Store store;
-
-
-    // 3. 상품 이름
     @Column(nullable = false)
-    private String name;
+    private String mainCategory;
 
+    private Double averageRating;
 
-    // 4. 상품 설명
-    private String description;
+    private Integer ratingNumber;
 
-
-    // 5. 상품 가격
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
+    @ElementCollection
+    @Column(length = 2048)
+    private List<String> images = new ArrayList<>();
 
-    // 6. 상품 이미지 주소
-    // 실제 이미지 자체가 아니라 이미지 URL을 저장
-    private String imageUrl;
+    @ElementCollection // list, set 같은 묶음 데이터를 db에 넣어줌
+    @Column(columnDefinition = "TEXT") // Text 타입은 아주 긴글을 넣어줌
+    private List<String> description = new ArrayList<>();
 
-
-    // 7. 현재 판매 가능한 상품인지
     @Column(nullable = false)
-    private boolean available = true;
+    private Long salesCount = 0L;
 
+    @Column(nullable = false)
+    private Long sellerId;
 
-    // 8. 상품 생성
+    // ====================================================
+    // Create Product
+    // ====================================================
+
     public Product(
-            Store store,
-            String name,
-            String description,
+            Long sellerId,
+            String title,
+            String mainCategory,
+            Double averageRating,
+            Integer ratingNumber,
             BigDecimal price,
-            String imageUrl
+            List<String> images,
+            List<String> description,
     ) {
-        this.store = store;
-        this.name = name;
-        this.description = description;
+        this.sellerId = sellerId;
+        this.title = title;
+        this.mainCategory = mainCategory;
+        this.averageRating = averageRating;
+        this.ratingNumber = ratingNumber;
         this.price = price;
-        this.imageUrl = imageUrl;
-        this.available = true;
+
+        this.images = images == null
+                ? new ArrayList<>() : new ArrayList<>(images);
+
+        this.description = description == null
+                ? new ArrayList<>() : new ArrayList<>(description);
     }
 }

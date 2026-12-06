@@ -3,5 +3,7 @@ package com.example.global.enums;
 public enum Role {
     CUSTOMER,
     SELLER,
-    ADMIN
+    ADMIN_USER,
+    ADMIN_OPERATIONS,
+    ADMIN_SELLER
 }

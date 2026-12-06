@@ -1,7 +1,6 @@
 package com.example.product.controller;
 
 import com.example.product.dto.request.ProductCreateRequest;
-import com.example.product.dto.response.ProductResponse;
 import com.example.product.service.ProductService;
 
 import lombok.RequiredArgsConstructor;
@@ -20,9 +19,9 @@ public class ProductController {
     private final ProductService productService;
 
 
-    // =========================
+    // ========================================
     // Seller 상품 등록
-    // =========================
+    // ========================================
     @PostMapping
     public ResponseEntity<String> createProduct(
 

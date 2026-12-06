@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/abuse-detection.iml" filepath="$PROJECT_DIR$/.idea/abuse-detection.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/ecommerce-abuse-detection.main.iml" filepath="$PROJECT_DIR$/.idea/modules/ecommerce-abuse-detection.main.iml" />
     </modules>
   </component>
 </project>
