@@ -1,14 +1,16 @@
 package com.example.product.repository;
 
 import com.example.product.domain.Product;
-import com.example.store.domain.Store;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Repository
 public interface ProductRepository
         extends JpaRepository<Product, Long> {
 
-    List<Product> findByStore(Store store);
-    long countByStore(Store store);
+    List<Product> findBySellerId(Long sellerId);
+    List<Product> findByMainCategory(String mainCategory);
+
 }

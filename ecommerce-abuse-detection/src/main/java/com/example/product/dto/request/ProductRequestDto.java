@@ -11,7 +11,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ProductCreateRequest {
+public class ProductRequestDto {
     private Long productId;
     private Long storeId;
     private String title;

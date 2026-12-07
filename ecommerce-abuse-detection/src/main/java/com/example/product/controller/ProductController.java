@@ -1,7 +1,10 @@
 package com.example.product.controller;
 
-import com.example.product.dto.request.ProductCreateRequest;
+import com.example.product.dto.request.ProductRequestDto;
+import com.example.product.dto.response.ProductResponseDto;
 import com.example.product.service.ProductService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.http.HttpStatus;
 
 import lombok.RequiredArgsConstructor;
 
@@ -18,70 +21,47 @@ public class ProductController {
 
     private final ProductService productService;
 
-
-    // ========================================
-    // Seller 상품 등록
-    // ========================================
+    // ======================================================
+    // 1. Seller : Product Registration
+    // ======================================================
     @PostMapping
     public ResponseEntity<String> createProduct(
-
-            @RequestHeader("Authorization")
-            String authorizationHeader,
-
-            @ModelAttribute
-            ProductCreateRequest request
+            @AuthenticationPrincipal Long userId,
+            @RequestBody ProductRequestDto request
     ) {
+        productService.createProduct(userId, request);
 
-        productService.createProduct(
-                authorizationHeader,
-                request
-        );
-
-        return ResponseEntity.ok(
-                "상품 등록 성공"
-        );
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body("Product registered successfully.");
     }
 
 
-    // =========================
-    // Seller : 본인 Store 상품 목록 조회
-    // =========================
-    @GetMapping("/my-store")
-    public ResponseEntity<List<ProductResponse>> getMyStoreProducts(
-
-            @RequestHeader("Authorization")
-            String authorizationHeader
-    ) {
-
-        List<ProductResponse> products =
-                productService.getMyStoreProducts(
-                        authorizationHeader
-                );
-
-        return ResponseEntity.ok(
-                products
-        );
-    }
-
-
-    // =========================
-    // Public : 특정 Store 상품 목록 조회
-    // Customer / 다른 Seller도 조회 가능
-    // =========================
+    // ======================================================
+    // 2. Public : View Products in a Store
+    // ======================================================
     @GetMapping("/store/{storeId}")
-    public ResponseEntity<List<ProductResponse>> getStoreProducts(
-
-            @PathVariable
-            Long storeId
+    public ResponseEntity<List<ProductResponseDto>> getStoreProducts(
+            @PathVariable Long storeId
     ) {
 
-        List<ProductResponse> products =
-                productService.getStoreProducts(
-                        storeId
-                );
+        List<ProductResponseDto> products =
+                productService.getStoreProducts(storeId);
 
-        return ResponseEntity.ok(
-                products
-        );
+        return ResponseEntity.ok(products);
+    }
+
+
+    // ======================================================
+    // 3. Public : View Individual Product Details
+    // ======================================================
+    @GetMapping("/{itemId}")
+    public ResponseEntity<ProductResponseDto> getProduct(
+            @PathVariable Long itemId
+    ) {
+
+        ProductResponseDto product =
+                productService.getProduct(itemId);
+
+        return ResponseEntity.ok(product);
     }
 }

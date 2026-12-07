@@ -23,9 +23,7 @@ public class Product {
 
     @Column(nullable = false)
     private String mainCategory;
-
     private Double averageRating;
-
     private Integer ratingNumber;
 
     @Column(nullable = false, precision = 12, scale = 2)
@@ -45,6 +43,7 @@ public class Product {
     @Column(nullable = false)
     private Long sellerId;
 
+
     // ====================================================
     // Create Product
     // ====================================================
@@ -57,7 +56,7 @@ public class Product {
             Integer ratingNumber,
             BigDecimal price,
             List<String> images,
-            List<String> description,
+            List<String> description
     ) {
         this.sellerId = sellerId;
         this.title = title;

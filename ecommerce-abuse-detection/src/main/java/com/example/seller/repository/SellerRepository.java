@@ -15,5 +15,10 @@ public interface SellerRepository
 
 
     // 2. Customer를 이용해서 Seller 찾기
-    Optional<Seller> findByCustomer(Customer customer);
+    Optional<Seller> findByCustomer(Customer customer); // 일단 1개의 store만 해둠. 2개가 되려면 list
+
+
+    Optional<Seller> findByCustomer_CustomerIdAndCustomer_DeletedFalse(
+            Long customerId
+    );
 }
