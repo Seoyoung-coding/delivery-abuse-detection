@@ -1,0 +1,124 @@
+package com.example.global.config;
+
+import com.example.global.jwt.JwtAuthenticationFilter;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import lombok.RequiredArgsConstructor;
+
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+
+    // =========================================================================================
+    // 1. Security Filter Chain
+    // =========================================================================================
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http)
+            throws Exception {
+
+        http
+
+                // ======================================================
+                // 1-1. CORS & CSRF
+                // ======================================================
+                .cors(Customizer.withDefaults())
+                .csrf(csrf -> csrf.disable())
+
+
+                // ======================================================
+                // 1-2. Session Management
+                // ======================================================
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+
+
+                // ======================================================
+                // 1-3. Disable Default Authentication Methods
+                // ======================================================
+                .formLogin(form -> form.disable())
+                .httpBasic(basic -> basic.disable())
+
+
+                // ======================================================
+                // 1-4. Authorization
+                // ======================================================
+                .authorizeHttpRequests(auth -> auth
+
+                        // Public : Registration & Login
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/customers/signup",
+                                "/api/customers/login",
+                                "/api/admin/login"
+                        ).permitAll()
+
+
+                        // Public : Product View
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/products/store/*",
+                                "/api/products/*"
+                        ).permitAll()
+
+
+                        // Customer : Seller Application
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/seller/apply"
+                        ).hasRole("CUSTOMER")
+
+
+                        // Seller : Product Registration
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/products"
+                        ).hasRole("SELLER")
+
+
+                        // Seller : Seller Management
+                        .requestMatchers("/api/seller/**")
+                        .hasRole("SELLER")
+
+
+                        // Customer : Customer Functions
+                        .requestMatchers("/api/customers/**")
+                        .hasAnyRole("CUSTOMER", "SELLER")
+
+
+                        // Admin : Administration
+                        .requestMatchers("/api/admin/**")
+                        .hasRole("ADMIN")
+
+
+                        // Other Requests
+                        .anyRequest().denyAll()
+                )
+
+
+                // ======================================================
+                // 1-5. JWT Authentication Filter
+                // ======================================================
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
+
+
+        return http.build();
+    }
+}
+
