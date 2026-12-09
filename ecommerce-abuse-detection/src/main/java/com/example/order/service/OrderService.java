@@ -4,7 +4,6 @@ import com.example.abuse.repository.CustomerRiskProfileRepository;
 import com.example.customer.domain.Customer;
 import com.example.customer.repository.CustomerRepository;
 import com.example.order.domain.OrderEntity;
-import com.example.order.domain.OrderItem;
 import com.example.order.dto.request.CreateOrderRequest;
 import com.example.order.dto.request.OrderItemRequest;
 import com.example.order.enums.OrderStatus;
