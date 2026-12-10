@@ -13,10 +13,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Seller {
 
-    // =========================
-    // Seller ID
-    // =========================
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long sellerId;
@@ -34,17 +30,7 @@ public class Seller {
     )
     private Customer customer;
 
-
-    // =========================
-    // Seller 계정 Email
-    //
-    // Customer의 email을 복사해서 저장
-    // DB에서 Seller 식별을 쉽게 하기 위함
-    // =========================
-
-    @Column(
-            nullable = false
-    )
+    @Column(nullable = false)
     private String email;
 
 
@@ -59,7 +45,6 @@ public class Seller {
         this.customer =
                 customer;
 
-        // 연결된 Customer의 email 자동 저장
         this.email =
                 customer.getEmail();
     }

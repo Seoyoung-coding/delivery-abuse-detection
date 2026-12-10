@@ -103,14 +103,29 @@ public class ReviewService {
         reviewRepository.delete(review);
     }
 
+
     // ======================================================
     // 5. View All Reviews for a Specific Product
     // ======================================================
     @Transactional(readOnly = true)
     public List<ReviewResponseDto> getReviewsByItem(Long itemId) {
-
         List<Review> reviews =
                 reviewRepository.findByItemId(itemId);
+
+        return reviews.stream()
+                .map(ReviewResponseDto::new)
+                .toList();
+    }
+
+
+    // ======================================================
+    // 6. View My Reviews
+    // ======================================================
+    @Transactional(readOnly = true)
+    public List<ReviewResponseDto> getMyReviews(Long customerId) {
+
+        List<Review> reviews =
+                reviewRepository.findByCustomerId(customerId);
 
         return reviews.stream()
                 .map(ReviewResponseDto::new)
@@ -139,13 +154,9 @@ public class ReviewService {
             Review review,
             Long userId
     ) {
-
         if (userId == null ||
                 !Objects.equals(review.getCustomerId(), userId)) {
-
-            throw new AccessDeniedException(
-                    "You are not the owner of this review."
-            );
+            throw new AccessDeniedException("You are not the owner of this review.");
         }
     }
 }

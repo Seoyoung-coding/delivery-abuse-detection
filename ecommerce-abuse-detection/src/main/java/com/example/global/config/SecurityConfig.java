@@ -12,6 +12,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 
+
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -20,9 +21,9 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
 
-    // =========================================================================================
+    // ======================================================
     // 1. Security Filter Chain
-    // =========================================================================================
+    // ======================================================
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http)
             throws Exception {
@@ -104,7 +105,48 @@ public class SecurityConfig {
                         .hasRole("ADMIN")
 
 
+                        // ======================================================
+                        // Review Authorization
+                        // ======================================================
+
+                        // Public : View Product Reviews
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/reviews/item/*"
+                        ).permitAll()
+
+
+                        // Customer & Seller : View My Reviews
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/reviews/my"
+                        ).hasAnyRole("CUSTOMER", "SELLER")
+
+
+                        // Customer & Seller : Update Review
+                        .requestMatchers(
+                                HttpMethod.PATCH,
+                                "/api/reviews/*"
+                        ).hasAnyRole("CUSTOMER", "SELLER")
+
+
+                        // Customer & Seller : Delete Review
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/reviews/*"
+                        ).hasAnyRole("CUSTOMER", "SELLER")
+
+
+                        // Review Registration : Until Order Implementation
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/reviews"
+                        ).denyAll()
+
+
+                        // ======================================================
                         // Other Requests
+                        // ======================================================
                         .anyRequest().denyAll()
                 )
 
@@ -121,4 +163,3 @@ public class SecurityConfig {
         return http.build();
     }
 }
-

@@ -11,10 +11,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class SellerApplication {
 
-    // 1. Seller 신청 고유 ID
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long sellerId;
 
     // 2. 신청한 Customer
     @ManyToOne
@@ -34,7 +33,6 @@ public class SellerApplication {
     // 5. Store 주소
     private String address;
 
-
     // 6. 신청 상태
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -53,32 +51,27 @@ public class SellerApplication {
         this.description = description;
         this.address = address;
 
-        // 처음 신청하면 무조건 심사 대기
+        // 0. All initial applications are automatically placed in a pending.
         this.status = SellerApplicationStatus.PENDING;
     }
 
-    // 8. 신청 승인
+    // 1. approved
     public void approve() {
-
-        if (this.status != SellerApplicationStatus.PENDING) {
-            throw new IllegalStateException(
-                    "이미 처리된 Seller 신청입니다."
-            );
-        }
-
         this.status = SellerApplicationStatus.APPROVED;
     }
 
 
-    // 9. 신청 거절
+    // 2. rejected
     public void reject() {
+        this.status = SellerApplicationStatus.REJECTED;
+    }
 
+    // checkStatus()
+    public void checkStatus() {
         if (this.status != SellerApplicationStatus.PENDING) {
             throw new IllegalStateException(
-                    "이미 처리된 Seller 신청입니다."
+                    "This application has already been processed."
             );
         }
-
-        this.status = SellerApplicationStatus.REJECTED;
     }
 }
