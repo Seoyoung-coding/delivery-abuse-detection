@@ -1,7 +1,6 @@
 package com.example.order.controller;
 
 import com.example.order.domain.OrderEntity;
-import com.example.order.dto.request.CreateOrderRequest;
 import com.example.order.service.OrderService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

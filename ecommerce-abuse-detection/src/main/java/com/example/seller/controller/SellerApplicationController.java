@@ -21,19 +21,12 @@ import org.springframework.web.bind.annotation.*;
 )
 public class SellerApplicationController {
 
-    // =========================
-    // 1. 필요한 Service
-    // =========================
-
     private final SellerApplicationService sellerApplicationService;
     private final CustomerService customerService;
 
 
     // =========================
     // 2. Store 등록 신청
-    //
-    // POST
-    // /api/seller-applications
     // =========================
 
     @PostMapping

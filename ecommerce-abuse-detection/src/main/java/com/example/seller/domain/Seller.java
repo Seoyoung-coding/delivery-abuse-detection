@@ -34,14 +34,8 @@ public class Seller {
     private String email;
 
 
-    // =========================
-    // Seller 생성
-    // =========================
 
-    public Seller(
-            Customer customer
-    ) {
-
+    public Seller(Customer customer) {
         this.customer =
                 customer;
 
