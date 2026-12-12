@@ -145,9 +145,26 @@ public class SecurityConfig {
 
 
                         // ======================================================
-                        // Other Requests
+                        // Order Authorization
                         // ======================================================
-                        .anyRequest().denyAll()
+
+                        // 1. Customer : Purchase Product
+                        .requestMatchers(HttpMethod.POST, "/api/orders")
+                        .hasRole("CUSTOMER")
+
+                        // 2. Customer : Request Refund
+                        .requestMatchers(HttpMethod.PATCH, "/api/orders/*/refund")
+                        .hasRole("CUSTOMER")
+
+                        // 3. Admin : Complete Refund
+                        .requestMatchers(HttpMethod.PATCH, "/api/orders/*/refund/complete")
+                        .hasRole("ADMIN")
+
+                        // 4. Customer : View My Orders
+                        .requestMatchers(HttpMethod.GET, "/api/orders/my")
+                        .hasRole("CUSTOMER")
+
+                        .anyRequest().denyAll() // Other Requests
                 )
 
 
@@ -158,6 +175,8 @@ public class SecurityConfig {
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
                 );
+
+
 
 
         return http.build();
