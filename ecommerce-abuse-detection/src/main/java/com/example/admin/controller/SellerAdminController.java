@@ -1,6 +1,6 @@
 package com.example.admin.controller;
 
-import com.example.admin.service.AdminSellerService;
+import com.example.admin.dto.response.AdminSellerApplicationResponse;
 import com.example.seller.domain.Seller;
 import com.example.store.domain.Store;
 
@@ -17,7 +17,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/admin/sellers")
 @RequiredArgsConstructor
-public class AdminSellerController {
+public class SellerAdminController {
 
     private final AdminSellerService adminSellerService;
 
@@ -108,4 +108,50 @@ public class AdminSellerController {
 
         return response;
     }
+
+
+
+    // =========================
+    // 1. 대기 중 Seller 신청 조회
+    // =========================
+
+    @GetMapping("/pending")
+    public ResponseEntity<List<AdminSellerApplicationResponse>>
+    getPendingApplications() {
+
+        List<AdminSellerApplicationResponse> applications =
+                adminSellerApplicationService.getPendingApplications();
+
+        return ResponseEntity.ok(applications);
+    }
+
+
+    // =========================
+    // 2. Seller 신청 승인
+    // =========================
+
+    @PatchMapping("/{applicationId}/approve")
+    public ResponseEntity<Void> approve(
+            @PathVariable Long applicationId
+    ) {
+
+        adminSellerApplicationService.approve(applicationId);
+
+        return ResponseEntity.ok().build();
+    }
+
+    // =========================
+    // 3. Seller 신청 거절
+    // =========================
+
+    @PatchMapping("/{applicationId}/reject")
+    public ResponseEntity<Void> reject(
+            @PathVariable Long applicationId
+    ) {
+
+        adminSellerApplicationService.reject(applicationId);
+
+        return ResponseEntity.ok().build();
+    }
+}
 }

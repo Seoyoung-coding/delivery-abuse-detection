@@ -1,7 +1,6 @@
 package com.example.chat.service;
 
 import com.example.admin.domain.Admin;
-import com.example.admin.enums.AdminRole;
 import com.example.admin.repository.SellerApplicationRepository;
 import com.example.admin.service.AdminAuthService;
 
