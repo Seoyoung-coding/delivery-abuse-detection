@@ -24,10 +24,8 @@ public class SellerController {
                 authorizationHeader
         );
 
-
-        // 4. Seller 등록이 정상적으로 끝나면 성공 응답
         return ResponseEntity.ok(
-                "판매자 등록 성공"
+                "Seller registered successfully"
         );
     }
 }

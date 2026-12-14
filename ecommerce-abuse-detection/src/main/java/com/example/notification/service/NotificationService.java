@@ -1,7 +1,6 @@
 package com.example.notification.service;
 
 import com.example.customer.domain.Customer;
-import com.example.customer.service.CustomerService;
 import com.example.notification.domain.Notification;
 import com.example.notification.enums.NotificationType;
 import com.example.notification.repository.NotificationRepository;

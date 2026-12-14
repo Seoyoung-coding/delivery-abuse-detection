@@ -23,22 +23,18 @@ public class SellerApplication {
     )
     private Customer customer;
 
-    // 3. 등록하려는 Store 이름
     @Column(nullable = false)
     private String storeName;
 
-    // 4. Store 설명
     private String description;
-
-    // 5. Store 주소
     private String address;
 
-    // 6. 신청 상태
+    // 신청 상태
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private SellerApplicationStatus status;
 
-    // 7. Seller 신청 생성
+
     public SellerApplication(
             Customer customer,
             String storeName,
@@ -59,7 +55,6 @@ public class SellerApplication {
     public void approve() {
         this.status = SellerApplicationStatus.APPROVED;
     }
-
 
     // 2. rejected
     public void reject() {

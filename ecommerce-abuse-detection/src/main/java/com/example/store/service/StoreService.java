@@ -2,7 +2,6 @@ package com.example.store.service;
 
 import com.example.customer.domain.Customer;
 import com.example.customer.repository.CustomerRepository;
-import com.example.customer.service.CustomerService;
 import com.example.global.jwt.JwtTokenProvider;
 import com.example.seller.domain.Seller;
 import com.example.seller.repository.SellerRepository;
@@ -10,7 +9,6 @@ import com.example.store.domain.Store;
 import com.example.store.dto.request.StoreCreateRequest;
 import com.example.store.dto.response.StoreResponse;
 import com.example.store.repository.StoreRepository;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;

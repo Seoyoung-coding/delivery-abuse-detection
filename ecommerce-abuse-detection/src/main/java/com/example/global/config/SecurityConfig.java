@@ -177,7 +177,7 @@ public class SecurityConfig {
                 );
 
 
-
+//판매자 신청 제출은 ROLE_CUSTOMER만 가능!
 
         return http.build();
     }

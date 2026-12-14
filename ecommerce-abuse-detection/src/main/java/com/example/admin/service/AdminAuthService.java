@@ -22,7 +22,7 @@ public class AdminAuthService {
     // ======================================================
     // 1. Admin : Login
     // ======================================================
-    public String login(String email, String password) {
+    public String adminLogin(String email, String password) {
 
         // 1. Find Admin
         Admin admin = adminRepository.findByEmail(email)

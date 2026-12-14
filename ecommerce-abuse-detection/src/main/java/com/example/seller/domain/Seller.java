@@ -34,7 +34,6 @@ public class Seller {
     private String email;
 
 
-
     public Seller(Customer customer) {
         this.customer =
                 customer;

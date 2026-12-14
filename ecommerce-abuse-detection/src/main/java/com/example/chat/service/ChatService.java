@@ -14,7 +14,6 @@ import com.example.chat.repository.ChatMessageRepository;
 import com.example.chat.repository.ChatRoomRepository;
 
 import com.example.customer.domain.Customer;
-import com.example.customer.service.CustomerService;
 
 import com.example.notification.service.NotificationService;
 

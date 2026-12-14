@@ -1,4 +1,4 @@
-package com.example.customer.dto.request;
+package com.example.user.dto.request;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

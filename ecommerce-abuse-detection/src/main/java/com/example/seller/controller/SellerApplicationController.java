@@ -1,7 +1,6 @@
 package com.example.seller.controller;
 
 import com.example.customer.domain.Customer;
-import com.example.customer.service.CustomerService;
 import com.example.seller.dto.SellerApplicationRequest;
 import com.example.seller.dto.response.SellerApplicationStatusResponse;
 import com.example.seller.service.SellerApplicationService;
@@ -26,7 +25,7 @@ public class SellerApplicationController {
 
 
     // =========================
-    // 2. Store 등록 신청
+    // Store 등록 신청
     // =========================
 
     @PostMapping
@@ -34,13 +33,8 @@ public class SellerApplicationController {
             @RequestHeader("Authorization") String authorizationHeader,
             @RequestBody SellerApplicationRequest request
     ) {
-
-        // JWT를 이용해서
-        // 현재 로그인한 Customer 찾기
         Customer customer =
-                customerService.getCurrentCustomer(
-                        authorizationHeader
-                );
+                customerService.getCurrentCustomer(authorizationHeader);
 
 
         // Seller 등록 신청
