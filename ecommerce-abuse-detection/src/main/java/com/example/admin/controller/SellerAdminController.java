@@ -1,6 +1,7 @@
 package com.example.admin.controller;
 
 import com.example.admin.dto.response.AdminSellerApplicationResponse;
+import com.example.admin.service.SellerAdminService;
 import com.example.seller.domain.Seller;
 import com.example.store.domain.Store;
 
@@ -19,7 +20,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class SellerAdminController {
 
-    private final AdminSellerService adminSellerService;
+    private final SellerAdminService sellerAdminService;
 
 
     // =====================================================
@@ -30,7 +31,7 @@ public class SellerAdminController {
     public ResponseEntity<List<Map<String, Object>>> getSellers() {
 
         List<Map<String, Object>> sellers =
-                adminSellerService
+                sellerAdminService
                         .getAllSellers()
                         .stream()
                         .map(this::toResponse)
@@ -55,7 +56,7 @@ public class SellerAdminController {
 
         // Seller가 소유한 Store 조회
         Store store =
-                adminSellerService
+                sellerAdminService
                         .getStoreBySeller(
                                 seller
                         );
@@ -63,7 +64,7 @@ public class SellerAdminController {
 
         // Store에 등록된 실제 Product 개수
         long productCount =
-                adminSellerService
+                sellerAdminService
                         .getProductCount(
                                 store
                         );
@@ -72,21 +73,21 @@ public class SellerAdminController {
         // Seller ID
         response.put(
                 "sellerId",
-                seller.getId()
+                seller.getSellerId()
         );
 
 
         // Seller와 연결된 Customer ID
         response.put(
                 "customerId",
-                seller.getCustomer().getId()
+                seller.getCustomer().getCustomerId()
         );
 
 
         // 가입 Email
         response.put(
                 "email",
-                seller.getCustomer().getEmail()
+                seller.getCustomer().getUserEmail()
         );
 
 

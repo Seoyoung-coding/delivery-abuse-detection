@@ -1,4 +1,6 @@
 package com.example.global.security;
+import com.example.global.enums.Role;
 
-public class AuthUser {
-}
+public record AuthUser(
+        Long userId,
+        Role role) {}
