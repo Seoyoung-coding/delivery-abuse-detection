@@ -1,6 +1,7 @@
 package com.example.admin.service;
 
 import com.example.admin.domain.Admin;
+import com.example.admin.dto.response.AdminLoginResponse;
 import com.example.admin.repository.AdminRepository;
 import com.example.global.jwt.JwtTokenProvider;
 
@@ -22,27 +23,23 @@ public class AdminAuthService {
     // ======================================================
     // 1. Admin : Login
     // ======================================================
-    public String adminLogin(String email, String password) {
+    public AdminLoginResponse adminLogin(String email, String password) {
 
         // 1. Find Admin
         Admin admin = adminRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "Invalid email or password."
-                        )
-                );
+                .orElseThrow(() -> new IllegalArgumentException("Invalid email"));
 
         // 2. Verify Password
-        if (!passwordEncoder.matches(password, admin.getPassword())) {
-            throw new IllegalArgumentException(
-                    "Invalid email or password."
-            );
-        }
+        if (!passwordEncoder.matches(password, admin.getPassword())){
+            throw new IllegalArgumentException("Invalid password");}
 
         // 3. Generate JWT
-        return jwtTokenProvider.createToken(
+        String token = jwtTokenProvider.createToken(
                 admin.getAdminId(),
                 admin.getRole()
         );
+
+        // Token + Role 돌려주기
+        return new AdminLoginResponse(token, admin.getRole());
     }
 }

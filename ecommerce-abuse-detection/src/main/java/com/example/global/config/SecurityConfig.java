@@ -159,6 +159,7 @@ public class SecurityConfig {
                         // 3. Admin : Complete Refund
                         .requestMatchers(HttpMethod.PATCH, "/api/orders/*/refund/complete")
                         .hasRole("ADMIN")
+                        .requestMatchers("/api/admin/auth/**").permitAll()
 
                         // 4. Customer : View My Orders
                         .requestMatchers(HttpMethod.GET, "/api/orders/my")
