@@ -10,18 +10,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Store {
 
-    // =========================
-    // 1. Store 고유 ID
-    // =========================
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-
-    // =========================
-    // 2. Store를 소유한 Seller
-    // =========================
+    private Long storeId;
 
     @OneToOne
     @JoinColumn(
@@ -31,37 +22,25 @@ public class Store {
     )
     private Seller seller;
 
-
-    // =========================
-    // 3. Store 이름
-    // =========================
-
     @Column(nullable = false)
     private String name;
-
     private String description;
-
     private String address;
-
     private String imageUrl;
-
-    // =========================
-    // Store 생성
-    // =========================
 
     public Store(
             Seller seller,
             String name,
             String description,
-            String address
+            String address,
+            String imageUrl
     ) {
-
         this.seller = seller;
         this.name = name;
         this.description = description;
         this.address = address;
+        this.imageUrl = imageUrl;
     }
-
 
     public void updateImage(String imageUrl) {
         this.imageUrl = imageUrl;

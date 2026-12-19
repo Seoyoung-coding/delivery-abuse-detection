@@ -1,6 +1,6 @@
 package com.example.seller.repository;
 
-import com.example.customer.domain.Customer;
+import com.example.user.domain.User;
 import com.example.seller.domain.Seller;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,16 +9,12 @@ import java.util.Optional;
 public interface SellerRepository
         extends JpaRepository<Seller, Long> {
 
+    // 해당 User의 Seller 정보 존재 여부
+    boolean existsByUser(User user);
 
-    // 1. 이 Customer가 이미 Seller인지 확인
-    boolean existsByCustomer(Customer customer);
+    // User 객체로 Seller 조회
+    Optional<Seller> findByUser(User user);
 
-
-    // 2. Customer를 이용해서 Seller 찾기
-    Optional<Seller> findByCustomer(Customer customer); // 일단 1개의 store만 해둠. 2개가 되려면 list
-
-
-    Optional<Seller> findByCustomer_CustomerIdAndCustomer_DeletedFalse(
-            Long customerId
-    );
+    // userId로 Seller 조회
+    Optional<Seller> findByUser_UserId(Long userId);
 }

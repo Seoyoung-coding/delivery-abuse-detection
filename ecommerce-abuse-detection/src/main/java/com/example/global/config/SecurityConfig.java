@@ -105,6 +105,7 @@ public class SecurityConfig {
                         .hasRole("ADMIN")
 
 
+
                         // ======================================================
                         // Review Authorization
                         // ======================================================
@@ -166,6 +167,7 @@ public class SecurityConfig {
                         .hasRole("CUSTOMER")
 
                         .anyRequest().denyAll() // Other Requests
+
                 )
 
 
@@ -178,7 +180,7 @@ public class SecurityConfig {
                 );
 
 
-//판매자 신청 제출은 ROLE_CUSTOMER만 가능!
+    //판매자 신청 제출은 ROLE_CUSTOMER만 가능!
 
         return http.build();
     }

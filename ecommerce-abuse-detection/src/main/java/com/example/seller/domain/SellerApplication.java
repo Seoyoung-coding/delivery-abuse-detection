@@ -1,10 +1,11 @@
 package com.example.seller.domain;
 
-import com.example.customer.domain.Customer;
 import com.example.seller.enums.SellerApplicationStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import com.example.user.domain.User;
+
 
 @Entity
 @Getter
@@ -12,37 +13,34 @@ import lombok.NoArgsConstructor;
 public class SellerApplication {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long sellerId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // DB가 행을 추가할 때마다 자동으로 1,2,3...
+    private Long applicationId;
 
-    // 2. 신청한 Customer
     @ManyToOne
     @JoinColumn(
             name = "customer_id",
             nullable = false
     )
-    private Customer customer;
+
+    private User user;
 
     @Column(nullable = false)
     private String storeName;
-
     private String description;
     private String address;
 
     // 신청 상태
-    @Enumerated(EnumType.STRING)
+    @Enumerated(EnumType.STRING) // 자바의 Enum 값을 DB 테이블에 숫자가 아니라 글자 이름 그대로 저장
     @Column(nullable = false)
     private SellerApplicationStatus status;
 
-
     public SellerApplication(
-            Customer customer,
+            User user,
             String storeName,
             String description,
             String address
     ) {
-
-        this.customer = customer;
+        this.user = user;
         this.storeName = storeName;
         this.description = description;
         this.address = address;

@@ -1,44 +1,26 @@
 package com.example.seller.domain;
 
-import com.example.customer.domain.Customer;
-
+import com.example.user.domain.User;
 import jakarta.persistence.*;
-
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-
+import lombok.AccessLevel;
 
 @Entity
 @Getter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Seller {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long sellerId;
 
-
-    // =========================
-    // Seller와 연결된 Customer
-    // =========================
-
+    // Seller와 연결된 User
     @OneToOne
-    @JoinColumn(
-            name = "customer_id",
-            nullable = false,
-            unique = true
-    )
-    private Customer customer;
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
 
-    @Column(nullable = false)
-    private String email;
-
-
-    public Seller(Customer customer) {
-        this.customer =
-                customer;
-
-        this.email =
-                customer.getEmail();
+    public Seller(User user) {
+        this.user = user;
     }
 }

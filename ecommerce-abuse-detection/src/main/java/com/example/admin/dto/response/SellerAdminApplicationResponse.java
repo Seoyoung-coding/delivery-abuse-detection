@@ -5,25 +5,24 @@ import com.example.seller.enums.SellerApplicationStatus;
 import lombok.Getter;
 
 @Getter
-public class AdminSellerApplicationResponse {
+public class SellerAdminApplicationResponse {
 
-    private final Long id;
+    private final Long applicationId;
     private final String storeName;
     private final String description;
     private final String address;
     private final String customerEmail;
     private final SellerApplicationStatus status;
 
-
-    public AdminSellerApplicationResponse(
+    public SellerAdminApplicationResponse(
             SellerApplication application
     ) {
-        this.id = application.getId();
+        this.applicationId = application.getApplicationId();
         this.storeName = application.getStoreName();
         this.description = application.getDescription();
         this.address = application.getAddress();
         this.customerEmail =
-                application.getCustomer().getEmail();
+                application.getUser().getEmail();
         this.status = application.getStatus();
     }
 }

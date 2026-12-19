@@ -7,7 +7,6 @@ import lombok.*;
 @Entity
 @Table(name = "users")
 @Getter
-@Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED) // JPA 기본 생성자 보호 권장
 public class User {
 
@@ -23,12 +22,11 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Role role; // CUSTOMER, SELLER, ADMIN
+    private Role role;
 
-
-    // =====================================
+    // ===================================================================
     // Signup
-    // =====================================
+    // ===================================================================
     @Builder
     public User(String email, String password) {
         this.email = email;
@@ -36,18 +34,22 @@ public class User {
         this.role = Role.CUSTOMER;
     }
 
+    // ===================================================================
     // Method to be called for status changes upon seller approval
+    // ===================================================================
     public void promoteToSeller() {
+        if (this.role != Role.CUSTOMER) {
+            throw new IllegalStateException("Only customers can become sellers.");
+        }
         this.role = Role.SELLER;
     }
 
-    // =====================================
+    // ===================================================================
     // Change email & Password
-    // =====================================
+    // ===================================================================
     public void changePassword(String encodedPassword) {
         this.password = encodedPassword;
     }
-
     public void changeEmail(String email) {
         this.email = email;
     }
