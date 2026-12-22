@@ -19,14 +19,22 @@ public class Customer {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
+    @Column(nullable = false)
+    private int abuseCount = 0;
+
+    @Column(nullable = false)
+    private boolean active = true;
+
     public Customer(User user) {
         this.user = user;
     }
 
-    @Column(nullable = false)
-    private int abuseCount = 0;
-
     public void increaseAbuseCount() {
         this.abuseCount++;
+    }
+
+    // deactivated abuseCount if this customer becomes seller
+    public void deactivate() {
+        this.active = false;
     }
 }
