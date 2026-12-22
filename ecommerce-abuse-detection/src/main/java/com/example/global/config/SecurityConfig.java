@@ -168,6 +168,9 @@ public class SecurityConfig {
 
                         .anyRequest().denyAll() // Other Requests
 
+                        .requestMatchers("/api/admin/stats/**")
+                        .hasRole("STATS_ADMIN")
+
                 )
 
 
