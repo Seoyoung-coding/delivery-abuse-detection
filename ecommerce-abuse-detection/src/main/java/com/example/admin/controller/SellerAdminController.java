@@ -1,6 +1,7 @@
 package com.example.admin.controller;
 
 import com.example.admin.dto.response.SellerAdminApplicationResponse;
+import com.example.admin.dto.response.SellerAdminResponse;
 import com.example.admin.service.SellerAdminService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -43,5 +44,13 @@ public class SellerAdminController {
         sellerAdminService.reject(applicationId);
 
         return ResponseEntity.noContent().build();
+    }
+
+    // 판매자 조회
+    @GetMapping
+    public ResponseEntity<List<SellerAdminResponse>> getAllSellers() {
+        return ResponseEntity.ok(
+                sellerAdminService.getAllSellers()
+        );
     }
 }

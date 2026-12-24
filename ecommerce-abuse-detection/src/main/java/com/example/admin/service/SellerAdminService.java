@@ -1,6 +1,7 @@
 package com.example.admin.service;
 
 import com.example.admin.dto.response.SellerAdminApplicationResponse;
+import com.example.admin.dto.response.SellerAdminResponse;
 import com.example.admin.repository.SellerApplicationRepository;
 import com.example.seller.domain.Seller;
 import com.example.seller.domain.SellerApplication;
@@ -85,6 +86,25 @@ public class SellerAdminService {
     // Seller Admin 2: Seller Management
     // =============================================================================
     // ban, soft delete, hard delete
+
+    @Transactional
+    public List<SellerAdminResponse> getAllSellers() {
+        return sellerRepository.findAll()
+                .stream()
+                .map(SellerAdminResponse::new)
+                .toList();
+    }
+
+    // suspend = false -> true
+    @Transactional
+    public void suspendSeller(Long sellerId) {
+        Seller seller = sellerRepository.findById(sellerId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Seller not found")
+                );
+
+        seller.suspend();
+    }
 
     // =============================================================================
     // Seller Admin 3: statistics dashboard
